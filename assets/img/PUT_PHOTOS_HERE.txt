@@ -1,0 +1,1 @@
+Save project photos here with the file names listed in README.md (e.g. camaro-1.jpg).

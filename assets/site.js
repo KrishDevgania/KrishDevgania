@@ -1,0 +1,43 @@
+document.documentElement.classList.add('js');
+(function () {
+  // Draw gear outlines for any <path data-gear="teeth,rootRadius,tipRadius">
+  function gear(n, rRoot, rTip) {
+    var p = 2 * Math.PI / n, d = '', pts = [[-.5, rRoot], [-.26, rRoot], [-.13, rTip], [.13, rTip], [.26, rRoot]];
+    for (var i = 0; i < n; i++) pts.forEach(function (q) {
+      var a = (i + q[0]) * p;
+      d += (d ? 'L' : 'M') + (q[1] * Math.cos(a)).toFixed(2) + ' ' + (q[1] * Math.sin(a)).toFixed(2);
+    });
+    return d + 'Z';
+  }
+  document.querySelectorAll('[data-gear]').forEach(function (el) {
+    var a = el.getAttribute('data-gear').split(',').map(Number);
+    el.setAttribute('d', gear(a[0], a[1], a[2]));
+  });
+
+  // Rocket cutaway toggle (home page only)
+  var r = document.getElementById('rk'), b = document.getElementById('tg'), s = document.getElementById('rsvg');
+  if (r && b && s) {
+    var t = function () { r.classList.toggle('xray'); };
+    b.addEventListener('click', t);
+    s.addEventListener('click', t);
+    s.addEventListener('mouseenter', function () { r.classList.add('xray'); });
+    s.addEventListener('mouseleave', function () { r.classList.remove('xray'); });
+  }
+
+  // Photo slots: a missing image shows a labelled placeholder instead
+  document.querySelectorAll('.shot img').forEach(function (img) {
+    function empty() { img.parentNode.classList.add('empty'); }
+    if (img.complete && img.naturalWidth === 0) empty();
+    img.addEventListener('error', empty);
+  });
+
+  // Reveal-on-scroll
+  var all = document.querySelectorAll('.card,.ol,.sg > div');
+  if (!('IntersectionObserver' in window)) { all.forEach(function (n) { n.classList.add('on'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.filter(function (e) { return e.isIntersecting; })
+      .sort(function (a, b) { return a.target.getBoundingClientRect().left - b.target.getBoundingClientRect().left; })
+      .forEach(function (e, i) { e.target.style.setProperty('--d', (i * 0.45) + 's'); e.target.classList.add('on'); io.unobserve(e.target); });
+  }, { threshold: .2 });
+  all.forEach(function (n) { io.observe(n); });
+})();
