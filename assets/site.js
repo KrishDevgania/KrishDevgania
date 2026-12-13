@@ -1,3 +1,10 @@
+// Work-in-progress note at the top of every page
+(function () {
+  var b = document.createElement('div');
+  b.className = 'wip'; b.setAttribute('role', 'note');
+  b.textContent = 'Work in progress: I\u2019m still optimizing and improving this portfolio.';
+  document.body.insertBefore(b, document.body.firstChild);
+})();
 document.documentElement.classList.add('js');
 (function () {
   // Draw gear outlines for any <path data-gear="teeth,rootRadius,tipRadius">
@@ -24,9 +31,14 @@ document.documentElement.classList.add('js');
     s.addEventListener('mouseleave', function () { r.classList.remove('xray'); });
   }
 
-  // Photo slots: a missing image shows a labelled placeholder instead
+  // Photo slots: a slot whose photo isn't uploaded yet is hidden, and so is a gallery with no photos
   document.querySelectorAll('.shot img').forEach(function (img) {
-    function empty() { img.parentNode.classList.add('empty'); }
+    var fig = img.parentNode, grid = fig.parentNode, sec = grid.closest('section');
+    function empty() {
+      if (!fig.parentNode) return;
+      fig.remove();
+      if (!grid.querySelector('.shot') && sec) sec.style.display = 'none';
+    }
     if (img.complete && img.naturalWidth === 0) empty();
     img.addEventListener('error', empty);
   });

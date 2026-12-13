@@ -162,3 +162,9 @@ button:hover,button:focus-visible,.btn:hover,.btn:focus-visible{background:var(-
 /* illustration tones */
 .s{fill:#C9D1DB}.g{fill:#2A2A2A}.rd{fill:#7A0519}
 .sh{fill:rgba(0,0,0,.28)}.sh2{fill:rgba(0,0,0,.12)}.sh3{fill:rgba(255,255,255,.12)}.bsh{fill:#005E9E}
+/* illustration labels: sized for a compact face, so they never clip inside the 200-unit cards */
+.lab{font-family:Arial,Helvetica,sans-serif}
+/* work-in-progress note */
+.wip{background:var(--yellow);color:var(--black);font-family:var(--wide);font-weight:700;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:.55rem 1rem;line-height:1.45}
+.phero .icon{width:min(300px,62vw)}
+@media (max-width:560px){.bar nav{width:100%;justify-content:space-between;gap:.5rem .6rem}.bar a{white-space:nowrap}}
