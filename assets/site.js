@@ -39,7 +39,8 @@ document.documentElement.classList.add('js');
       fig.remove();
       if (!grid.querySelector('.shot') && sec) sec.style.display = 'none';
     }
-    if (img.complete && img.naturalWidth === 0) empty();
+    // check right away (the gallery images lazy-load, so their own error would fire late and shift the page)
+    var probe = new Image(); probe.onerror = empty; probe.src = img.src;
     img.addEventListener('error', empty);
   });
 
