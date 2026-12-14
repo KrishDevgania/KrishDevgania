@@ -39,3 +39,9 @@ automatically. No HTML editing needed. Use `.jpg`, landscape (4:3) works best, a
 
 Open any `.html` file in GitHub (pencil icon), change the words, and commit. Colours, fonts and layout all
 live in `assets/style.css`.
+
+## Icons and link preview
+`assets/og.png` (1200x630 link preview), `assets/apple-touch-icon.png` and `assets/favicon-32.png` were drawn in the browser and committed straight to GitHub, so they are only in the repo, not in this zip.
+
+## Updating CSS or JS
+Pages load `style.css?v=3` and `site.js?v=3`. After changing either file, bump the number in every page so visitors get the new version right away.
