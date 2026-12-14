@@ -31,17 +31,17 @@ document.documentElement.classList.add('js');
     s.addEventListener('mouseleave', function () { r.classList.remove('xray'); });
   }
 
-  // Photo slots: a slot whose photo isn't uploaded yet is hidden, and so is a gallery with no photos
-  document.querySelectorAll('.shot img').forEach(function (img) {
-    var fig = img.parentNode, grid = fig.parentNode, sec = grid.closest('section');
+  // Photo and video slots: a slot whose file isn't uploaded yet is hidden, and so is a gallery with nothing in it
+  document.querySelectorAll('.shot img, .shot video').forEach(function (el) {
+    var fig = el.closest('.shot'), grid = fig.parentNode, sec = grid.closest('section');
     function empty() {
       if (!fig.parentNode) return;
       fig.remove();
       if (!grid.querySelector('.shot') && sec) sec.style.display = 'none';
     }
-    // check right away (the gallery images lazy-load, so their own error would fire late and shift the page)
-    var probe = new Image(); probe.onerror = empty; probe.src = img.src;
-    img.addEventListener('error', empty);
+    // check right away (gallery images lazy-load, so their own error would fire late and shift the page)
+    var probe = new Image(); probe.onerror = empty; probe.src = el.tagName === 'VIDEO' ? el.poster : el.src;
+    el.addEventListener('error', empty);
   });
 
   // Reveal-on-scroll

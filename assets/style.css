@@ -182,3 +182,7 @@ button:hover,button:focus-visible,.btn:hover,.btn:focus-visible{background:var(-
 /* on black page headers the main button flips to white so it stays visible */
 .phero.c-black .cta .btn:not(.ghost){background:var(--white);color:var(--black);border-color:var(--white)}
 .phero.c-black .cta .btn:not(.ghost):hover,.phero.c-black .cta .btn:not(.ghost):focus-visible{background:transparent;color:var(--white)}
+/* gallery: photos open full size, clips loop silently */
+.shot a{display:block}
+.shot a:hover img,.shot a:focus-visible img{opacity:.88}
+.shot video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}
