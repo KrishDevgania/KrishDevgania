@@ -168,3 +168,14 @@ button:hover,button:focus-visible,.btn:hover,.btn:focus-visible{background:var(-
 .wip{background:var(--yellow);color:var(--black);font-family:var(--wide);font-weight:700;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:.55rem 1rem;line-height:1.45}
 .phero .icon{width:min(300px,62vw)}
 @media (max-width:560px){.bar nav{width:100%;justify-content:space-between;gap:.5rem .6rem}.bar a{white-space:nowrap}}
+/* hyphenated words stay whole (big page titles may still break on narrow phones) */
+.nw{white-space:nowrap}
+@media (max-width:700px){.phero h1 .nw{white-space:normal}}
+/* button rows */
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem;max-width:none}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover,.btn.ghost:focus-visible{background:var(--white);color:var(--black);border-color:var(--white)}
+.phero.c-yellow .btn.ghost:hover,.phero.c-yellow .btn.ghost:focus-visible{background:var(--black);color:var(--white);border-color:var(--black)}
+/* 404 */
+.nf{min-height:80vh}
+.nf h1{margin-bottom:1rem}
