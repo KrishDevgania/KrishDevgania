@@ -179,3 +179,6 @@ button:hover,button:focus-visible,.btn:hover,.btn:focus-visible{background:var(-
 /* 404 */
 .nf{min-height:80vh}
 .nf h1{margin-bottom:1rem}
+/* on black page headers the main button flips to white so it stays visible */
+.phero.c-black .cta .btn:not(.ghost){background:var(--white);color:var(--black);border-color:var(--white)}
+.phero.c-black .cta .btn:not(.ghost):hover,.phero.c-black .cta .btn:not(.ghost):focus-visible{background:transparent;color:var(--white)}
